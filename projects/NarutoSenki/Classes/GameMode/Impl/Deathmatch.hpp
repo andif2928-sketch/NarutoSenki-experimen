@@ -3,7 +3,7 @@
 #include "Core/Utils/UnitEx.hpp"
 #include "GameMode/IGameModeHandler.hpp"
 
-class ModeRandomDeathmatch : public IGameModeHandler
+class ModeDeathmatch : public IGameModeHandler
 {
 public:
 	const uint8_t kRebornCount = 40;
