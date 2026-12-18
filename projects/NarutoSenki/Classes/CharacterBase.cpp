@@ -6,6 +6,7 @@
 #include "MyUtils/CCShake.h"
 #include "Systems/CommandSystem.hpp"
 #include "Utils/Debug/UnitDebug.hpp"
+#include "Utils/ModCustomXml.hpp"
 
 CharacterBase::CharacterBase()
 {
@@ -2971,12 +2972,13 @@ void CharacterBase::removeAllClones()
 	}
 }
 
-void CharacterBase::setMon(const string &monName)
+void CharacterBase::setMon(const string &requestedMonName)
 {
 	float monsterStayTime = _attackRangeY;
+	const string monName = ModCustomXml::resolveMon(requestedMonName);
 
 	auto monster = Monster::create();
-	monster->setID(monName, Role::Mon, _group);
+	monster->setID(requestedMonName, Role::Mon, _group);
 
 	if (_master)
 	{
