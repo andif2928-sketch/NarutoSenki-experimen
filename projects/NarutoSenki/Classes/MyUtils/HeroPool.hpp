@@ -1,6 +1,6 @@
 #pragma once
 #include "Defines.h"
-#include "Utils/ModCustomXml.hpp"
+#include "MyUtils/ModCustomXml.hpp"
 
 // Pool of heroes used for random companions / enemies / random deathmatch.
 // = built-in kHeroList + custom characters declared in lua/class/ModCustomXml.lua (#Characters).

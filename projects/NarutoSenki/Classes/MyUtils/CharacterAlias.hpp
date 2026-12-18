@@ -1,6 +1,6 @@
 #pragma once
 #include "Defines.h"
-#include "Utils/ModCustomXml.hpp"
+#include "MyUtils/ModCustomXml.hpp"
 
 // Kept for backward compatibility. All mapping data now comes from lua/class/ModCustomXml.lua.
 class CharacterAlias

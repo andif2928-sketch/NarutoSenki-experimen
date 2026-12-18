@@ -3,7 +3,7 @@
 #include "script_support/CCScriptSupport.h"
 
 #include "Systems/Initializer.hpp"
-#include "Utils/ModCustomXml.hpp"
+#include "MyUtils/ModCustomXml.hpp"
 
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_MAC)
 #include <CoreFoundation/CoreFoundation.h>
