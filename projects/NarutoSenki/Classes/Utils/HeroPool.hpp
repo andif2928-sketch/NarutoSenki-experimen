@@ -4,7 +4,7 @@
 
 // Pool of heroes used for random companions / enemies / random deathmatch.
 // Includes built-in heroes and custom characters declared in
-// lua/class/ModCustomXml.lua (#Characters).
+// lua/class/custom.lua (#Characters).
 class HeroPool
 {
 public:

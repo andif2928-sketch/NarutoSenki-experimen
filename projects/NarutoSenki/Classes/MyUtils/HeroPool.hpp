@@ -3,7 +3,7 @@
 #include "Utils/ModCustomXml.hpp"
 
 // Pool of heroes used for random companions / enemies / random deathmatch.
-// = built-in kHeroList + custom characters declared in lua/class/ModCustomXml.lua (#Characters).
+// = built-in kHeroList + custom characters declared in lua/class/custom.lua (#Characters).
 class HeroPool
 {
 public:

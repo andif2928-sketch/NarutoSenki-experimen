@@ -1,4 +1,4 @@
--- ModCustomXml.lua
+-- custom.lua
 -- Menghubungkan karakter / mon / kugutsu / kuchiyose / effect / gear / asset / xml CUSTOM
 -- (yang tidak ada di source code) ke nama yang SUDAH ADA di source code.
 -- File ini dibaca langsung oleh C++ (Classes/Utils/ModCustomXml.hpp), bukan dijalankan sebagai Lua.

@@ -10,7 +10,7 @@ bool Effect::init(const string &rawName, CharacterBase *attacker)
 {
 	RETURN_FALSE_IF(!Sprite::init());
 
-	// Custom skill effect -> source skill effect (lua/class/ModCustomXml.lua #SkillEffects)
+	// Custom skill effect -> source skill effect (lua/class/custom.lua #SkillEffects)
 	const string name = ModCustomXml::skillEffect(rawName);
 
 	at = attacker;

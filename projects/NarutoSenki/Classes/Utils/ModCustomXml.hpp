@@ -9,7 +9,7 @@
 /**
  * ModCustomXml
  *
- * Reads lua/class/ModCustomXml.lua (a plain-text mapping file, it is NOT executed as Lua)
+ * Reads lua/class/custom.lua (a plain-text mapping file, it is NOT executed as Lua)
  * and links custom names to names that exist in the source code.
  *
  * Sections:
@@ -272,7 +272,7 @@ private:
 	static string readFile()
 	{
 		auto fileUtils = FileUtils::sharedFileUtils();
-		for (const char *file : {"class/ModCustomXml.lua", "ModCustomXml.lua"})
+		for (const char *file : {"class/custom.lua", "custom.lua"})
 		{
 			string path = fileUtils->fullPathForFilename(file);
 			if (!fileUtils->isFileExist(path))
@@ -305,7 +305,7 @@ private:
 		string content = readFile();
 		if (content.empty())
 		{
-			CCLOG("[ModCustomXml] class/ModCustomXml.lua not found, mod mapping disabled");
+			CCLOG("[ModCustomXml] class/custom.lua not found, mod mapping disabled");
 			return;
 		}
 

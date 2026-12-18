@@ -142,7 +142,7 @@ void LoadLayer::perloadCharIMG(const string &rawName)
 {
 	Texture2D::PVRImagesHavePremultipliedAlpha(true);
 
-	// Custom characters (lua/class/ModCustomXml.lua) reuse the source character's extra assets.
+	// Custom characters (lua/class/custom.lua) reuse the source character's extra assets.
 	const string name = ModCustomXml::resolveUnit(rawName);
 	const string owner = resolvePlistOwner(rawName, name);
 

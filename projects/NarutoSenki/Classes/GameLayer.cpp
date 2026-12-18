@@ -361,7 +361,7 @@ Hero *GameLayer::addHero(const string &name, Role role, Group group, Vec2 spawnP
 	hero->idle();
 	hero->setCharId(charId);
 
-	// Preset gears from lua/class/ModCustomXml.lua (#Gears). Only for AI controlled characters.
+	// Preset gears from lua/class/custom.lua (#Gears). Only for AI controlled characters.
 	if (!hero->isPlayer() && !ModCustomXml::suppressPresetGears() && hero->getGearArray().empty() && _enableGear)
 	{
 		const auto &presetGears = ModCustomXml::gears(name);

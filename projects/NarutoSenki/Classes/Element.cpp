@@ -34,7 +34,7 @@ void Monster::setID(const string &name, Role role, Group group)
 	setGroup(group);
 
 	CCArray *animationArray = CCArray::create();
-	// Custom mon: prefer its own xml, otherwise use the mapped source mon xml (lua/class/ModCustomXml.lua).
+	// Custom mon: prefer its own xml, otherwise use the mapped source mon xml (lua/class/custom.lua).
 	auto filePath = format("Unit/Mon/{}.xml", name);
 	if (!FileUtils::sharedFileUtils()->isFileExist(FileUtils::sharedFileUtils()->fullPathForFilename(filePath.c_str())))
 	{

@@ -3,7 +3,7 @@
 #include "Utils/ModCustomXml.hpp"
 
 // Kept for backward compatibility. Character mappings now come from
-// lua/class/ModCustomXml.lua instead of the old Characters.lua file.
+// lua/class/custom.lua instead of the old Characters.lua file.
 class CharacterAlias
 {
 public:

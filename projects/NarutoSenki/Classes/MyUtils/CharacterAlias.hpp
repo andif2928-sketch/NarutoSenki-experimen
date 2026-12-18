@@ -2,7 +2,7 @@
 #include "Defines.h"
 #include "Utils/ModCustomXml.hpp"
 
-// Kept for backward compatibility. All mapping data now comes from lua/class/ModCustomXml.lua.
+// Kept for backward compatibility. All mapping data now comes from lua/class/custom.lua.
 class CharacterAlias
 {
 public:
