@@ -343,7 +343,7 @@ public:
 
 		_shadow = Sprite::createWithSpriteFrame(displayFrame());
 		_shadow->setAnchorPoint(Vec2(0.5f, 0));
-		_shadow->setColor(Color3B(0, 0, 0));
+		_shadow->setColor(ccc3(0, 0, 0));
 		_shadow->setOpacity(96);
 		_shadow->setScaleY(0.16f);
 		_shadow->setFlipX(_isFlipped);
