@@ -33,6 +33,11 @@ jobs:
         run: |
           sdkmanager "platforms;android-31" "build-tools;31.0.0" "ndk;21.4.7075529"
 
+      - name: Configure Android SDK and NDK paths
+        run: |
+          echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/21.4.7075529" >> "$GITHUB_ENV"
+
       - name: Set up Java 8 for Gradle
         uses: actions/setup-java@v4
         with:
@@ -42,10 +47,6 @@ jobs:
 
       - name: Build release APK
         working-directory: projects/NarutoSenki/proj.android-studio
-        env:
-          ANDROID_SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
-          ANDROID_HOME: ${{ env.ANDROID_SDK_ROOT }}
-          ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/21.4.7075529
         run: bash gradlew assembleRelease --no-daemon --max-workers=2
 
       - name: Upload APK
