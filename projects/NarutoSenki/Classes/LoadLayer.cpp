@@ -66,12 +66,17 @@ bool LoadLayer::init()
 void LoadLayer::onEnterTransitionDidFinish()
 {
 	Layer::onEnterTransitionDidFinish();
-	scheduleOnce(schedule_selector(LoadLayer::preloadIMG), 0.0f);
+	scheduleOnce(schedule_selector(LoadLayer::beginPreload), 0.0f);
 }
 
-void LoadLayer::preloadIMG(float dt)
+void LoadLayer::beginPreload(float dt)
 {
 	(void)dt;
+	preloadIMG();
+}
+
+void LoadLayer::preloadIMG()
+{
 	auto herosDataVector = getGameModeHandler()->getHerosArray();
 	int count = herosDataVector.size();
 	if (count == 2) // 1v1

@@ -24,7 +24,7 @@ public:
 	bool _enableGear;
 
 	void preloadAudio();
-	void preloadIMG(float dt);
+	void preloadIMG();
 	void playBGM(float dt);
 	void onLoadFinish(float dt);
 
@@ -35,6 +35,7 @@ public:
 
 private:
 	void setLoadingAnimation(const char *player, int index);
+	void beginPreload(float dt);
 
 	vector<string> loadVector;
 };
