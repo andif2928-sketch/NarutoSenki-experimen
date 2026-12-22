@@ -25,7 +25,7 @@ public:
 	bool _enableGear;
 
 	void preloadAudio();
-	void preloadIMG(float dt);
+	void preloadIMG(float dt = 0.0f);
 	void playBGM(float dt);
 	void onLoadFinish(float dt);
 
