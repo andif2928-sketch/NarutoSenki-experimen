@@ -1,6 +1,7 @@
 #include "KTools.h"
 #include "MyUtils/CMD5Checksum.h"
 #include "Utils/Cocos2dxHelper.hpp"
+#include <unordered_map>
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
 #include "../../../cocos2dx/platform/android/jni/JniHelper.h"
 #endif
@@ -233,6 +234,57 @@ void KTools::initColumeInDB()
 	}
 }
 
+static const unordered_map<string, vector<string>> &getAudioFilesByGroup()
+{
+	static const auto filesByGroup = []()
+	{
+		unordered_map<string, vector<string>> result;
+		const string listPath = "Audio/list.xml";
+		auto fileUtils = FileUtils::sharedFileUtils();
+		if (!fileUtils->isFileExist(listPath))
+		{
+			CCLOGERROR("Audio preload list not found: %s", listPath.c_str());
+			return result;
+		}
+
+		unsigned long size = 0;
+		auto data = fileUtils->getFileData(listPath.c_str(), "r", &size);
+		if (data == nullptr)
+		{
+			CCLOGERROR("Failed to read audio preload list: %s", listPath.c_str());
+			return result;
+		}
+
+		tinyxml2::XMLDocument doc;
+		const auto error = doc.Parse(reinterpret_cast<const char *>(data), size);
+		delete[] data;
+		if (error != tinyxml2::XML_SUCCESS)
+		{
+			CCLOGERROR("Failed to parse audio preload list: %s", listPath.c_str());
+			return result;
+		}
+
+		auto root = doc.RootElement();
+		if (root == nullptr)
+		{
+			CCLOGERROR("Audio preload list has no root element: %s", listPath.c_str());
+			return result;
+		}
+
+		for (auto file = root->FirstChildElement("path"); file; file = file->NextSiblingElement("path"))
+		{
+			const auto group = file->Attribute("src");
+			const auto soundPath = file->GetText();
+			if (group && soundPath)
+				result[group].emplace_back(soundPath);
+		}
+
+		return result;
+	}();
+
+	return filesByGroup;
+}
+
 void KTools::prepareFileOGG(const string &listName, bool unload /* =false */)
 {
 	if (!UserDefault::sharedUserDefault()->getBoolForKey("isPreload"))
@@ -240,40 +292,17 @@ void KTools::prepareFileOGG(const string &listName, bool unload /* =false */)
 		return;
 	}
 
-	// MD5
-	const string md5Path = "Audio/list.xml";
-	bool isExisted = FileUtils::sharedFileUtils()->isFileExist(md5Path);
-	if (!isExisted)
-	{
+	const auto &filesByGroup = getAudioFilesByGroup();
+	const auto group = filesByGroup.find(listName);
+	if (group == filesByGroup.end())
 		return;
-	}
 
-	unsigned long nSize;
-	const char *pXmlBuffer = (const char *)FileUtils::sharedFileUtils()->getFileData(md5Path.c_str(), "r", &nSize);
-	tinyxml2::XMLDocument doc;
-	doc.Parse(pXmlBuffer);
-	delete pXmlBuffer;
-
-	auto rootEle = doc.RootElement();
-	auto fileEle = rootEle->FirstChildElement();
-
-	while (fileEle)
+	for (const auto &soundPath : group->second)
 	{
-		auto pathSrc = fileEle->FirstAttribute()->Value();
-		auto soundPath = fileEle->GetText();
-		if (pathSrc == listName)
-		{
-			if (!unload)
-			{
-				SimpleAudioEngine::sharedEngine()->preloadEffect(soundPath);
-			}
-			else if (unload)
-			{
-				SimpleAudioEngine::sharedEngine()->unloadEffect(soundPath);
-			}
-		}
-
-		fileEle = fileEle->NextSiblingElement();
+		if (unload)
+			SimpleAudioEngine::sharedEngine()->unloadEffect(soundPath.c_str());
+		else
+			SimpleAudioEngine::sharedEngine()->preloadEffect(soundPath.c_str());
 	}
 }
 

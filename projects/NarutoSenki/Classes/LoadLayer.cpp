@@ -72,60 +72,10 @@ void LoadLayer::onEnterTransitionDidFinish()
 void LoadLayer::preloadIMG(float dt)
 {
 	(void)dt;
-	auto herosDataVector = getGameModeHandler()->getHerosArray();
-	int count = herosDataVector.size();
-	if (count == 2) // 1v1
-		count = 0;
-	else if (count == 4) // Boss mode (3v1)
-		count = 3;
-	else if (count == 5) // Boss mode (4v1)
-		count = 4;
-	else if (count == 6) // 3v3
-		count = 3;
-	else if (count == 8) // 4v4
-		count = 4;
+	if (_preloadTasksInitialized || _preloadFinished)
+		return;
 
-	int i = 0;
-	for (const auto &data : herosDataVector)
-	{
-		auto name = data.name;
-		if (std::find(loadVector.begin(), loadVector.end(), name) == loadVector.end())
-		{
-			perloadCharIMG(name.c_str());
-			loadVector.push_back(name);
-		}
-
-		if (i == 0 || (i < count && _enableGear))
-			setLoadingAnimation(name.c_str(), i);
-		i++;
-	}
-
-	for (const auto &plist : ModCustomXml::monSpritePlists())
-	{
-		if (FileUtils::sharedFileUtils()->isFileExist(plist.c_str()))
-			addSprites(plist);
-		else
-			CCLOG("[ModCustomXml] monster sprite plist not found: %s", plist.c_str());
-	}
-
-	if (_isHardCoreMode)
-	{
-		addSprites(kGuardian_Han);
-		addSprites(kGuardian_Roshi);
-		KTools::prepareFileOGG(GuardianEnum::Han);
-		KTools::prepareFileOGG(GuardianEnum::Roshi);
-	}
-	addSprites(kFlog_Kotetsu);
-	addSprites(kFlog_FemalePain);
-
-	addSprites(kFlog_Izumo);
-	addSprites(kFlog_Kakashi);
-
-	addSprites(kFlog_Pain);
-	addSprites(kFlog_Obito);
-
-	KTools::prepareFileOGG("Effect");
-	KTools::prepareFileOGG("Ougis");
+	_preloadTasksInitialized = true;
 
 	setRand();
 	int num = rand() % 3 + 1;
@@ -139,6 +89,78 @@ void LoadLayer::preloadIMG(float dt)
 	auto fadeseq = RepeatForever::create(newSequence(fade, fade->reverse()));
 	addChild(loading);
 	loading->runAction(fadeseq);
+
+	const auto &herosDataVector = getGameModeHandler()->getHerosArray();
+	int count = herosDataVector.size();
+	if (count == 2) // 1v1
+		count = 0;
+	else if (count == 4) // Boss mode (3v1)
+		count = 3;
+	else if (count == 5) // Boss mode (4v1)
+		count = 4;
+	else if (count == 6) // 3v3
+		count = 3;
+	else if (count == 8) // 4v4
+		count = 4;
+
+	for (size_t i = 0; i < herosDataVector.size(); ++i)
+	{
+		const auto name = herosDataVector[i].name;
+		const bool showLoadingAnimation = i == 0 || (i < static_cast<size_t>(count) && _enableGear);
+		_preloadTasks.emplace_back([this, name, i, showLoadingAnimation]() {
+			if (std::find(loadVector.begin(), loadVector.end(), name) == loadVector.end())
+			{
+				perloadCharIMG(name);
+				loadVector.push_back(name);
+			}
+
+			if (showLoadingAnimation)
+				setLoadingAnimation(name.c_str(), static_cast<int>(i));
+		});
+	}
+
+	for (const auto &plist : ModCustomXml::monSpritePlists())
+	{
+		_preloadTasks.emplace_back([plist]() {
+			if (FileUtils::sharedFileUtils()->isFileExist(plist.c_str()))
+				addSprites(plist);
+			else
+				CCLOG("[ModCustomXml] monster sprite plist not found: %s", plist.c_str());
+		});
+	}
+
+	if (_isHardCoreMode)
+	{
+		_preloadTasks.emplace_back([] { addSprites(kGuardian_Han); });
+		_preloadTasks.emplace_back([] { addSprites(kGuardian_Roshi); });
+		_preloadTasks.emplace_back([] { KTools::prepareFileOGG(GuardianEnum::Han); });
+		_preloadTasks.emplace_back([] { KTools::prepareFileOGG(GuardianEnum::Roshi); });
+	}
+
+	for (const auto &plist : {kFlog_Kotetsu, kFlog_FemalePain, kFlog_Izumo, kFlog_Kakashi, kFlog_Pain, kFlog_Obito})
+		_preloadTasks.emplace_back([plist] { addSprites(plist); });
+
+	_preloadTasks.emplace_back([] { KTools::prepareFileOGG("Effect"); });
+	_preloadTasks.emplace_back([] { KTools::prepareFileOGG("Ougis"); });
+
+	scheduleUpdate();
+}
+
+void LoadLayer::update(float dt)
+{
+	(void)dt;
+	if (_preloadFinished)
+		return;
+
+	if (_nextPreloadTask < _preloadTasks.size())
+	{
+		_preloadTasks[_nextPreloadTask++]();
+		return;
+	}
+
+	_preloadTasks.clear();
+	_preloadFinished = true;
+	unscheduleUpdate();
 
 	scheduleOnce(schedule_selector(LoadLayer::playBGM), 1.0f);
 	scheduleOnce(schedule_selector(LoadLayer::onLoadFinish), 3.0f);

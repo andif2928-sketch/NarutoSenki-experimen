@@ -2,6 +2,7 @@
 #include "BGLayer.h"
 #include "GameLayer.h"
 #include "HudLayer.h"
+#include <functional>
 
 class CharacterBase;
 class Hero;
@@ -34,7 +35,12 @@ public:
 	static void unloadAllCharsIMG(const vector<Hero *> &players);
 
 private:
+	void update(float dt) override;
 	void setLoadingAnimation(const char *player, int index);
 
 	vector<string> loadVector;
+	vector<std::function<void()>> _preloadTasks;
+	size_t _nextPreloadTask = 0;
+	bool _preloadTasksInitialized = false;
+	bool _preloadFinished = false;
 };
