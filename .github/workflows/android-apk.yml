@@ -54,3 +54,18 @@ jobs:
           name: NarutoSenki-release-apk
           path: projects/NarutoSenki/proj.android-studio/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+
+      - name: Build installable debug APK
+        working-directory: projects/NarutoSenki/proj.android-studio
+        env:
+          ANDROID_SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
+          ANDROID_HOME: ${{ env.ANDROID_SDK_ROOT }}
+          ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/21.4.7075529
+        run: bash gradlew assembleDebug --no-daemon --max-workers=2
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NarutoSenki-debug-apk
+          path: projects/NarutoSenki/proj.android-studio/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
