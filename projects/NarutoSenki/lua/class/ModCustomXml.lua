@@ -15,18 +15,21 @@ NarutoRikudou = Kakashi
 #Mon
 -- Custom Mon
 
-NarutoRikudouDogs = Dogs
-NarutoRikudouFudonSRK = FutonSRK2
-NarutoRikudouKuramaHead = FakeDeidara
-NarutoRikudouShukakuHead = FakeDeidara
-NarutoRikudouSansyoGreen = SansyoGreen
-NarutoRikudouSansyoBlue = SansyoBlue
-NarutoRikudouSansyoRed = SansyoRed
-NarutoRikudouThunderWave = ThunderWave
-NarutoRikudouShenwei = Shenwei
-NarutoRikudouSteam = Steam
-NarutoRikudouTuji = Tuji
-NarutoRikudouTuji2 = Tuji2
+NarutoRikudou/NarutoRikudouDogs = Dogs
+NarutoRikudou/NarutoRikudouFudonSRK = FutonSRK2
+NarutoRikudou/NarutoRikudouKuramaHead = FakeDeidara
+NarutoRikudou/NarutoRikudouShukakuHead = FakeDeidara
+NarutoRikudou/NarutoRikudouSansyoGreen = SansyoGreen
+NarutoRikudou/NarutoRikudouSansyoBlue = SansyoBlue
+NarutoRikudou/NarutoRikudouSansyoRed = SansyoRed
+NarutoRikudou/NarutoRikudouThunderWave = ThunderWave
+NarutoRikudou/NarutoRikudouShenwei = Shenwei
+NarutoRikudou/NarutoRikudouSteam = Steam
+NarutoRikudou/NarutoRikudouTuji = Tuji
+NarutoRikudou/NarutoRikudouTuji2 = Tuji2
+
+#Projectile
+-- Custom Bullet
 
 #Kugutsu
 -- Custom Kugutsu/Puppet
@@ -35,16 +38,3 @@ NarutoRikudouTuji2 = Tuji2
 #Kuchiyose
 -- CustomSummon
 
-#Assets
--- Kabuto_skill1.png = Naruto_skill4.png
--- HinataWar_avatar.png = Hinata_avatar.png
--- HinataWar_select.png = Choji_select.png
-
-
-#SkillEffects
--- Byakugan = Bagua
-
-#Gears
--- Mengatur Gear Pada GameMatch Characters Xml Tambahan
-
--- Zabuza = Gear08,Gear00,Gear06
